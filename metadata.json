@@ -1,0 +1,6 @@
+{
+  "name": "HAR Studio — Human Activity Recognition",
+  "description": "Data Mining and Data Wrangling mini project using smartphone accelerometer and gyroscope sensor data, machine learning classification, activity prediction, and downloadable Python Flask source code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
