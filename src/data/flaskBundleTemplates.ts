@@ -119,6 +119,12 @@ export const FLASK_TEMPLATE_FILES: ProjectFile[] = [
         <p class="subtitle">Inspect raw smartphone sensor rows, missing counts, duplicates, data types, and statistics.</p>
       </header>
 
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endwith %}
+
       {% if overview %}
       <section class="kpi-grid">
         <div class="card kpi-card"><span class="kpi-label">Rows</span><span class="kpi-value">{{ overview.rows }}</span></div>
@@ -127,6 +133,7 @@ export const FLASK_TEMPLATE_FILES: ProjectFile[] = [
         <div class="card kpi-card"><span class="kpi-label">Duplicate Rows</span><span class="kpi-value">{{ overview.duplicate_rows }}</span></div>
       </section>
 
+      {% if preview %}
       <section class="card">
         <h2>Dataset Preview (First 15 Rows)</h2>
         <div class="table-wrap">
@@ -150,6 +157,7 @@ export const FLASK_TEMPLATE_FILES: ProjectFile[] = [
           </table>
         </div>
       </section>
+      {% endif %}
 
       <section class="card">
         <h2>Statistical Summary</h2>
@@ -662,7 +670,7 @@ pip install -r requirements.txt
 
 ## 2. Download the Official UCI HAR Dataset
 \`\`\`powershell
-python -c "from src.data_loading import download_uci_har_dataset; download_uci_har_dataset()"
+python -m src.data_loading
 \`\`\`
 Alternatively, place Kaggle UCI HAR \`train.csv\` (and optional \`test.csv\`) inside \`data/raw/\`.
 

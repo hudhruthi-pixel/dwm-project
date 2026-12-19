@@ -196,9 +196,13 @@ def load_har_dataset(core_only: bool = True) -> pd.DataFrame:
 
     raise FileNotFoundError(
         "No HAR dataset found in data/raw/.\\n"
-        "Option 1: Run 'python -c \"from src.data_loading import download_uci_har_dataset; download_uci_har_dataset()\"'\\n"
+        "Option 1: Run 'python -m src.data_loading' to download the official UCI HAR dataset.\\n"
         "Option 2: Place UCI HAR train.csv (and optional test.csv) inside data/raw/."
     )
+
+
+if __name__ == "__main__":
+    download_uci_har_dataset()
 
 
 def get_dataset_overview(df: pd.DataFrame) -> dict:
@@ -842,6 +846,11 @@ def wrangling_page():
     missing_strategy = request.form.get("missing_strategy", "median")
     outlier_strategy = request.form.get("outlier_strategy", "winsorize")
     scaling_strategy = request.form.get("scaling_strategy", "standard")
+    selected = {
+        "missing_strategy": missing_strategy,
+        "outlier_strategy": outlier_strategy,
+        "scaling_strategy": scaling_strategy,
+    }
     try:
         pipeline = run_wrangling_pipeline(
             missing_strategy=missing_strategy,
@@ -853,7 +862,7 @@ def wrangling_page():
         report = pipeline["report"]
     except FileNotFoundError as err:
         flash(str(err), "danger")
-        return render_template("wrangling.html", report=None, preview=[])
+        return render_template("wrangling.html", report=None, preview=[], selected=selected)
 
     if request.method == "POST":
         flash("Data wrangling pipeline applied and saved to data/processed/har_cleaned.csv.", "success")

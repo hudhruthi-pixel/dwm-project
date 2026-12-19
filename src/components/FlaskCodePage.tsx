@@ -16,7 +16,7 @@ const VSCODE_STEPS = [
   'Create a Python virtual environment: python -m venv venv',
   'Activate on Windows PowerShell: .\\venv\\Scripts\\Activate.ps1 (or CMD: venv\\Scripts\\activate.bat).',
   'Install all required Python libraries: pip install -r requirements.txt',
-  'Download the official UCI HAR dataset: python -c "from src.data_loading import download_uci_har_dataset; download_uci_har_dataset()" (or copy Kaggle train.csv into data/raw/).',
+  'Download the official UCI HAR dataset: python -m src.data_loading (or copy Kaggle train.csv into data/raw/).',
   'Train Decision Tree, Random Forest, SVM, and KNN models: python -m src.model_training',
   'Start the Flask web server: python app.py',
   'Open your browser and navigate to http://127.0.0.1:5000',
